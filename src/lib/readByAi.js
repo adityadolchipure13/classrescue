@@ -1,7 +1,6 @@
 import { teachers, rooms, classes } from "./sampleDay.js";
+import { askGemini } from "./gemini.js";
 
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
-const TIMEOUT_MS = 8000;
 const NOT_LISTED = "NOT_LISTED";
 const LAB_WITHOUT_NUMBER = "LAB_WITHOUT_NUMBER";
 const known = [...teachers, ...rooms.map((r) => r.id), ...classes];
@@ -16,7 +15,8 @@ College hours are 10 to 13 (10 am to 1 pm). Write hours on the 24-hour clock, so
 Rules:
 - One item for each teacher, room or class that is unavailable or available again.
 - A teacher or room that is only mentioned, or a class that is only waiting for a teacher, is not an item.
-- A person or room not in the lists, or a surname that is close but different (Patel is not Patil): name = ${NOT_LISTED}.
+- A listed name with letters missing or mixed up is still that name: "ptil" is Patil, "kulkrni" is Kulkarni.
+- A person or room not in the lists, or a different real surname (Patel is not Patil): name = ${NOT_LISTED}.
 - A lab with no number: name = ${LAB_WITHOUT_NUMBER}.
 - "after 11", "post 11", "11 ke baad", "leaving at 11": from_hour 11, to_hour null.
 - "till 12", "coming at 12", "12 baje tak": from_hour null, to_hour 12. "only here till 12": from_hour 12.
@@ -55,38 +55,10 @@ const schema = {
 
 const asHour = (value) => (Number.isFinite(value) && value >= 0 && value <= 24 ? value : null);
 
-/** Ask Gemini to turn the message into data. Throws if the answer cannot be used. */
+/** Let AI turn the message into data. Throws if no AI model could answer. */
 export async function readByAi(message, answers = []) {
-  if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set");
   const input = [`Message: ${message}`, ...answers.map((a) => `Later answer: ${a}`)].join("\n");
-
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Api-Revision": "2026-05-20",
-      "x-goog-api-key": process.env.GEMINI_API_KEY,
-    },
-    body: JSON.stringify({
-      model: process.env.GEMINI_MODEL || "gemini-helium",
-      system_instruction: instructions,
-      input,
-      generation_config: { thinking_level: "minimal" },
-      response_format: { type: "text", mime_type: "application/json", schema },
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    throw new Error(`Gemini replied ${response.status}: ${(await response.text()).slice(0, 300)}`);
-  }
-
-  const { steps } = await response.json();
-  const text = steps
-    .filter((step) => step.type === "model_output")
-    .flatMap((step) => step.content)
-    .map((part) => part.text ?? "")
-    .join("");
-  const answer = JSON.parse(text);
+  const answer = await askGemini({ instructions, input, schema });
 
   return {
     isProblem: answer.is_problem,

@@ -37,6 +37,10 @@ When Lab 2 fails at 11–12, no other lab is free then. Room 303 is free but is 
 
 `clashCheck.js` runs on the finished timetable, separately from the search. If it finds anything, the Update button is off and the timetable cannot be saved.
 
+## 6. When the AI is slow or down
+
+`gemini.js` starts with a quick Gemini model. If there is no answer in 2 seconds, it also asks the next one and takes the first good answer. After 9 seconds a simple rule-based reader takes over, and the screen says "Read without AI" so the coordinator checks it. The repair and the clash check never need AI, so they work the same either way.
+
 ## Left out on purpose
 
 Login, a database, timetable editing and automatic sending. The day is saved in the browser. The coordinator always accepts a fix and sends the notice.
