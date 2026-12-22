@@ -20,6 +20,9 @@ const places = [
   { colour: "marigold", icon: "notice", href: "/notices", title: "Notice board", text: "For students. The corrected timetable and today's notices, ready to print." },
 ];
 
+// This page only shows information, so it is sent as plain HTML with no page script to download.
+export const config = { unstable_runtimeJS: false };
+
 export default function Welcome() {
   return (
     <Layout

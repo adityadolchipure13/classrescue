@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, startTransition, useContext, useEffect, useState } from "react";
 import { newDay, applyPlan, undoLast, saveDay, loadDay } from "./dayStore.js";
 import { planRepair } from "./repair.js";
 import { understand } from "./understand.js";
@@ -16,7 +16,7 @@ export function useRescueDay() {
 
   useEffect(() => {
     const show = () => setDay(loadDay() ?? newDay());
-    show();
+    if (loadDay()) startTransition(show);
     // Keeps a notice board open in another tab up to date.
     window.addEventListener("storage", show);
     return () => window.removeEventListener("storage", show);

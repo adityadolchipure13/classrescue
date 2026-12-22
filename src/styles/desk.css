@@ -134,5 +134,7 @@ p.result { padding: 0.75rem 1rem; border-radius: 10px; background: #fde4e4; colo
 
 @media (max-width: 60rem) {
   .layout { grid-template: none; grid-template-columns: minmax(0, 1fr); }
+  /* On a phone this form is below the first screen. */
+  .message:not(.question) { content-visibility: auto; contain-intrinsic-size: auto 20rem; }
   .day-status { grid-template-columns: repeat(2, 1fr); width: 100%; }
 }

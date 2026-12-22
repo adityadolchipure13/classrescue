@@ -42,6 +42,8 @@
 @keyframes stamp { from { transform: scale(1.5); opacity: 0; } }
 @keyframes notice-me { 40% { transform: scale(1.03); } }
 
+/* This long table sits below the first screen, so it is laid out only when scrolled near. */
+.sheet:has(> .free-table) { content-visibility: auto; contain-intrinsic-size: auto 28rem; }
 .free-table { border-collapse: separate; border-spacing: 0.25rem; font-size: 0.9688rem; }
 .free-table th { padding: 0.25rem 0.5rem; text-align: left; }
 .free-table [scope="row"] { font-weight: 500; }

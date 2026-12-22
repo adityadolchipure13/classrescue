@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { describeChange } from "../lib/describe.js";
 import Icon from "./Icon.js";
 
@@ -6,7 +6,13 @@ const EXAMPLES = ["Patil sir is on leave after 11", "Lab 2 PCs are down today"];
 
 export default function MessageBox({ stage, onSend, startWith }) {
   const [text, setText] = useState(startWith);
+  const box = useRef(null);
   const isReading = stage.name === "reading";
+
+  // Keeps anything typed in the moment before React was ready.
+  useEffect(() => {
+    if (box.current?.value) setText(box.current.value);
+  }, []);
 
   function submit(event) {
     event.preventDefault();
@@ -26,6 +32,7 @@ export default function MessageBox({ stage, onSend, startWith }) {
       <label htmlFor="message">What has gone wrong today?</label>
       <textarea
         id="message"
+        ref={box}
         rows={2}
         maxLength={300}
         placeholder="Type it as you would say it, in English, Hindi or Marathi"

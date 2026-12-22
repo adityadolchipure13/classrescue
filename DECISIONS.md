@@ -48,6 +48,12 @@ When Lab 2 fails at 11–12, no other lab is free then. Room 303 is free but is 
 - **The example on the welcome page is real.** The repair engine works it out.
 - **Animations use CSS only.** No animation library, so the pages stay fast. They switch off for people who ask their device for less motion.
 
+## 8. How it stays fast
+
+- **Pages that only show information have no page script.** Home and How it works are plain HTML.
+- **On the other pages React waits until it is needed.** The page is already complete, so `startWhenNeeded.js` starts React at the first touch, click or key. It starts at once when there is a saved change to show or a message in the link. A button pressed too early is remembered and pressed again. The trade-off: the first touch does a little more work.
+- **Parts below the first screen are laid out only when scrolled near.**
+
 ## Left out on purpose
 
 Login, a database, timetable editing and automatic sending. The day is saved in the browser. The coordinator always accepts a fix and sends the notice.

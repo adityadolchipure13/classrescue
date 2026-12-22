@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +16,8 @@ const pages = [
 /** The college masthead, the menu and the footer around every page. */
 export default function Layout({ title, description, children }) {
   const { pathname } = useRouter();
+  // Tells startWhenNeeded.js that the buttons work now.
+  useEffect(() => { dispatchEvent(new Event("app-ready")); }, []);
 
   return (
     <>

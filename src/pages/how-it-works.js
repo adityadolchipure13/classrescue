@@ -21,6 +21,9 @@ const questions = [
   ["Where is the timetable kept?", "In this browser, on this computer. It starts fresh every morning. There is no login and no student data."],
 ];
 
+// This page only shows information, so it is sent as plain HTML with no page script to download.
+export const config = { unstable_runtimeJS: false };
+
 export default function HowItWorks() {
   return (
     <Layout title="How it works" description="How ClassRescue reads a message, finds a free teacher or room and checks the timetable for clashes.">
@@ -29,7 +32,10 @@ export default function HowItWorks() {
       </PageTitle>
 
       <section className="band">
-        <div className="wrap"><Steps /></div>
+        <div className="wrap">
+          <h2 className="only-read">The five steps</h2>
+          <Steps />
+        </div>
       </section>
 
       <section className="band band-tint">
