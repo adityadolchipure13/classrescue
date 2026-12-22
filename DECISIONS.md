@@ -1,0 +1,42 @@
+# Decisions
+
+**Problem.** When a teacher or room is suddenly unavailable, the coordinator repairs the day by hand, in a hurry. Teachers get double-booked, students wait in empty rooms, and people hear too late.
+
+## 1. Who decides the fix: AI or code?
+
+| Option | Trade-off |
+| --- | --- |
+| AI does everything | Quick to build, but it can invent a teacher or miss a clash |
+| Only code, fixed form | Safe, but nobody types in a fixed format |
+| **AI reads, code decides (chosen)** | A little more work. Free typing, and every fix is proven |
+
+## 2. How the fix is found
+
+`repair.js` tries every allowed combination of period, teacher and room for the affected classes and keeps the cheapest one. The costs set the order of importance:
+
+1. Save every class that can be saved.
+2. Do not disturb a fix that was already announced.
+3. Keep the same time.
+4. Keep the same teacher and room.
+5. If two teachers are free, prefer the one with fewer classes today.
+
+Classes that are not affected are never touched.
+
+## 3. Moving a class to another period
+
+When Lab 2 fails at 11–12, no other lab is free then. Room 303 is free but is not a lab. Lab 1, Kulkarni and SY-A are all free at 12–1, so the session moves there. A class only moves later, never earlier, because students may not have arrived.
+
+## 4. How we read the rules
+
+- A teacher or room is free only in the listed hours, even if their own class is moved away.
+- A lab session always needs a lab. A lecture may use a lab only when no classroom can be used.
+- No time in the message ("Patil sir is on leave") means we ask. "Today" means the whole day.
+- A name that is close but different ("Patel") is asked about, not corrected silently.
+
+## 5. Clash check
+
+`clashCheck.js` runs on the finished timetable, separately from the search. If it finds anything, the Update button is off and the timetable cannot be saved.
+
+## Left out on purpose
+
+Login, a database, timetable editing and automatic sending. The day is saved in the browser. The coordinator always accepts a fix and sends the notice.
