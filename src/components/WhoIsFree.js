@@ -1,12 +1,6 @@
 import { periods, teachers, rooms } from "../lib/sampleDay.js";
-import { hasFreeHours, isBlocked, nameOf } from "../lib/availability.js";
-
-function statusOf(field, id, period, { lectures, blocks }) {
-  if (isBlocked(blocks, id, period)) return ["away", "Not available"];
-  const lecture = lectures.find((l) => l[field] === id && l.period === period && !l.unfixed);
-  if (lecture) return ["busy", `${lecture.className} ${lecture.subject}`];
-  return hasFreeHours(id, period) ? ["free", "Free"] : ["none", "–"];
-}
+import { nameOf } from "../lib/availability.js";
+import { statusOf } from "../lib/whoIsFree.js";
 
 function Rows({ title, field, ids, day }) {
   return (
@@ -16,8 +10,10 @@ function Rows({ title, field, ids, day }) {
         <tr key={id}>
           <th scope="row">{nameOf(id)}</th>
           {periods.map((period) => {
-            const [kind, text] = statusOf(field, id, period.id, day);
-            return <td key={period.id} className={`is-${kind}`}>{text}</td>;
+            const { kind, text, subject } = statusOf(field, id, period.id, day);
+            return (
+              <td key={period.id}><span className={`is-${kind}`} data-subject={subject}>{text}</span></td>
+            );
           })}
         </tr>
       ))}
@@ -25,10 +21,10 @@ function Rows({ title, field, ids, day }) {
   );
 }
 
-export default function WhoIsFree({ day }) {
+export default function WhoIsFree({ day, title = "Who and what is free" }) {
   return (
     <table className="free-table">
-      <caption>Who and what is free</caption>
+      <caption>{title}</caption>
       <thead>
         <tr>
           <th scope="col"><span className="only-read">Name</span></th>

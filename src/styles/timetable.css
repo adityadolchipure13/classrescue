@@ -1,59 +1,65 @@
-.sheet {
-  padding: 1.25rem;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-}
+.sheet { padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+/* Stay clear of the menu when the page scrolls to the timetable. */
+.sheet { scroll-margin: 4.5rem 0; }
+.sheet table, .demo table { width: 100%; table-layout: fixed; }
+.sheet caption { padding-bottom: 0.625rem; font-size: 1.375rem; text-align: left; }
 
-.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.sheet caption {
-  padding-bottom: 0.625rem;
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: left;
-}
+.timetable { border-collapse: separate; border-spacing: 0.375rem; }
+.timetable caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.timetable thead th { padding: 0.5rem 0.875rem; border-radius: 8px; background: var(--navy); color: #fff; text-align: left; }
+.timetable thead th:first-child { width: 5.25rem; padding-inline: 0.25rem; text-align: center; }
+.timetable tbody th { border-radius: 8px; background: #e4e8f7; color: var(--navy); font-size: 1.125rem; white-space: nowrap; }
+.timetable td { height: 7.75rem; padding: 0; vertical-align: top; }
 
-.timetable th, .timetable td { border: 1px solid var(--rule); }
-.timetable thead th { padding: 0.5rem; background: var(--navy); color: #fff; border-color: var(--navy); }
-.timetable thead th:not(:first-child) { padding-left: 0.75rem; text-align: left; }
-.timetable tr > :first-child { width: 5.25rem; }
-.timetable tbody th { font-size: 1.125rem; text-align: center; white-space: nowrap; }
-.timetable td { height: 7.5rem; padding: 0; vertical-align: top; }
-
-.entry { display: flex; flex-direction: column; height: 100%; min-height: 7.5rem; padding: 0.625rem 0.75rem; }
-.entry strong { font-size: 1.1875rem; line-height: 1.3; }
+.entry, .no-lecture { display: flex; flex-direction: column; height: 100%; min-height: 7.75rem; padding: 0.625rem 0.875rem; border-radius: 10px; }
+.entry { background: var(--t); }
+.entry strong { color: var(--c); font-family: var(--font-title), sans-serif; font-size: 1.25rem; line-height: 1.3; }
 .entry .pen { font-size: 1.125rem; line-height: 1.35; }
-.entry-changed { background: var(--highlighter); animation: mark 450ms cubic-bezier(0.16, 1, 0.3, 1); }
-.entry-affected { box-shadow: inset 0 0 0 3px var(--red-pen); }
+.no-lecture { justify-content: center; border: 2px dashed var(--line); color: var(--ink-soft); text-align: center; }
+
+.entry-changed { background: var(--highlighter); box-shadow: inset 0 0 0 2px #e6b800; }
+.entry-affected { box-shadow: inset 0 0 0 3px var(--red-pen); animation: notice-me 600ms var(--ease-out); }
 .affected-label { color: var(--red-pen); }
+.entry-gone { border: 2px dashed var(--line); background: none; }
 .entry-gone > :not(.pen) { color: var(--ink-soft); }
-.entry-unfixed { background: #fdeaea; }
-.stamp { color: var(--red-pen); font-size: 1.125rem; }
-.no-lecture { display: block; padding: 0.625rem 0.75rem; color: var(--ink-soft); }
-
-/* The highlighter is drawn across the cell from left to right. */
-@keyframes mark {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+.entry-unfixed { background: #fde4e4; box-shadow: inset 0 0 0 2px var(--red-pen); }
+.stamp {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0 0.5rem;
+  border: 2px solid var(--red-pen);
+  border-radius: 6px;
+  color: var(--red-pen);
+  rotate: -3deg;
+  animation: stamp 260ms var(--ease-out);
 }
 
-.free-table { font-size: 0.9688rem; }
-.free-table th, .free-table td {
-  padding: 0.3125rem 0.5rem;
-  border-bottom: 1px solid var(--rule-soft);
-  text-align: left;
-}
-.free-table thead th { border-bottom-color: var(--rule); }
+/* A change is made like a teacher makes it: strike out, then write. */
+.entry s { animation: strike 260ms var(--ease-out) backwards; }
+.entry .pen { align-self: flex-start; display: inline-block; animation: write 480ms 240ms var(--ease-out) backwards; }
+@keyframes strike { from { background-size: 0 2px; } }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -4px 0 0); } }
+@keyframes stamp { from { transform: scale(1.5); opacity: 0; } }
+@keyframes notice-me { 40% { transform: scale(1.03); } }
+
+.free-table { border-collapse: separate; border-spacing: 0.25rem; font-size: 0.9688rem; }
+.free-table th { padding: 0.25rem 0.5rem; text-align: left; }
 .free-table [scope="row"] { font-weight: 500; }
-.free-table [scope="rowgroup"] { padding-top: 0.75rem; color: var(--ink-soft); }
-.is-free { color: var(--green); font-weight: 700; }
-.is-away { color: var(--red-pen); font-weight: 500; }
+.free-table [scope="rowgroup"] { padding-top: 0.75rem; color: var(--navy); font-size: 1.0625rem; }
+.free-table td { padding: 0; }
+.free-table td span { display: block; padding: 0.3125rem 0.625rem; border-radius: 7px; }
+.is-free { background: #146c3a; color: #fff; font-weight: 700; }
+.is-busy { background: var(--t); color: var(--c); font-weight: 500; }
+.is-away { background: #fde4e4; color: #a01010; }
 .is-none { color: var(--ink-soft); }
 
-@media (max-width: 30rem) {
-  .sheet { margin: 0 -1rem; padding: 1rem 0.75rem; border-width: 1px 0; }
-  .timetable tr > :first-child { width: 3.75rem; }
+@media (max-width: 40rem) {
+  .sheet { padding: 0.75rem 0.5rem; }
+  .sheet caption { padding-left: 0.25rem; }
+  .timetable { border-spacing: 0.25rem; }
+  .timetable thead th { padding-inline: 0.5rem; }
+  .timetable thead th:first-child { width: 3.5rem; }
   .timetable tbody th { font-size: 1rem; }
   .entry, .no-lecture { padding: 0.5rem; }
-  .free-table th, .free-table td { padding: 0.3125rem 0.25rem; }
+  .free-table th, .free-table td span { padding-inline: 0.375rem; }
 }

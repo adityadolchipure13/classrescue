@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { describeChange } from "../lib/describe.js";
+import Icon from "./Icon.js";
 
 const EXAMPLES = ["Patil sir is on leave after 11", "Lab 2 PCs are down today"];
 
-export default function MessageBox({ stage, onSend }) {
-  const [text, setText] = useState("");
+export default function MessageBox({ stage, onSend, startWith }) {
+  const [text, setText] = useState(startWith);
   const isReading = stage.name === "reading";
 
   function submit(event) {
@@ -34,13 +35,14 @@ export default function MessageBox({ stage, onSend }) {
         onKeyDown={sendOnEnter}
       />
       <button className="button" disabled={isReading || !text.trim()}>
-        {isReading ? "Reading your message…" : "Find a fix"}
+        {isReading ? "Reading your message…" : <>Find a fix <Icon name="arrow" /></>}
       </button>
+      {isReading && <div className="reading-line" />}
       {stage.name === "idle" && (
         <p className="examples">
-          Try:{" "}
+          <span>Try one:</span>
           {EXAMPLES.map((example) => (
-            <button type="button" className="link" key={example} onClick={() => setText(example)}>
+            <button type="button" className="chip" key={example} onClick={() => setText(example)}>
               {example}
             </button>
           ))}

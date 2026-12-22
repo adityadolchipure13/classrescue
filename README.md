@@ -2,7 +2,7 @@
 
 Type what went wrong today. ClassRescue finds the affected classes, repairs the timetable without a clash, and writes the notice.
 
-Built for AIgnite 2026, ACES, JSPM's RSCOE, Pune.
+Built for AIgnite 2026, ACES, JSPM's RSCOE, Pune. Live at https://classrescue-sand.vercel.app
 
 ## Run it
 
@@ -26,14 +26,24 @@ message -> AI reads it -> is it clear? -> repair engine -> clash check -> coordi
 
 AI only turns the message into data (who, from when). It never picks a teacher or room. Our own code does that and checks the result.
 
+## Pages
+
+| Page | For |
+| --- | --- |
+| `/` | Welcome: what it does, with a real repair playing |
+| `/timetable` | The coordinator: report a problem, see the fix, accept it |
+| `/teachers` | Who and what is free in each period |
+| `/notices` | Students: the corrected timetable and notices, ready to print or send |
+| `/how-it-works` | The steps, the order of importance and common questions |
+
 ## Folders
 
 | Folder | What is inside |
 | --- | --- |
-| `src/pages` | The page and the `/api/understand` route (keeps the AI key on the server) |
-| `src/components` | Timetable, message box, repair plan, notices |
+| `src/pages` | The five pages and the `/api/understand` route (keeps the AI key on the server) |
+| `src/components` | Layout, timetable, message box, repair plan, notices |
 | `src/lib` | All the logic, with no screen code |
-| `src/styles` | Base, timetable and desk styles |
+| `src/styles` | Colours and basics, layout, then one file for each part |
 | `tests` | Tests for the repair engine and for message reading |
 
 Files to read first in `src/lib`: `repair.js` (finds the fix), `clashCheck.js` (checks it again), `readByAi.js` (understands the message), `explain.js` (gives the reasons).

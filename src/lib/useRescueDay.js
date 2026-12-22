@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { newDay, applyPlan, undoLast, saveDay, loadDay } from "./dayStore.js";
 import { planRepair } from "./repair.js";
 import { understand } from "./understand.js";
 
 const IDLE = { name: "idle" };
+
+/** One day shared by every page, so a fix made on the timetable shows on the notice board too. */
+export const RescueDay = createContext(null);
+export const useToday = () => useContext(RescueDay);
 
 /** Holds today's timetable and the step the coordinator is on: idle, reading, ask, plan or done. */
 export function useRescueDay() {
@@ -11,8 +15,11 @@ export function useRescueDay() {
   const [stage, setStage] = useState(IDLE);
 
   useEffect(() => {
-    const saved = loadDay();
-    if (saved) setDay(saved);
+    const show = () => setDay(loadDay() ?? newDay());
+    show();
+    // Keeps a notice board open in another tab up to date.
+    window.addEventListener("storage", show);
+    return () => window.removeEventListener("storage", show);
   }, []);
 
   function commit(next) {

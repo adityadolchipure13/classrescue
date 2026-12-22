@@ -41,6 +41,13 @@ When Lab 2 fails at 11–12, no other lab is free then. Room 303 is free but is 
 
 `gemini.js` starts with a quick Gemini model. If there is no answer in 2 seconds, it also asks the next one and takes the first good answer. After 9 seconds a simple rule-based reader takes over, and the screen says "Read without AI" so the coordinator checks it. The repair and the clash check never need AI, so they work the same either way.
 
+## 7. How it looks
+
+- **The college's own colours.** RSCOE maroon and navy, with marigold for the main action. Each subject has one colour everywhere.
+- **Corrections look like a teacher's pen.** Red strikes out, blue writes in, yellow marks the cell, so a change is easy to spot without reading a guide.
+- **The example on the welcome page is real.** The repair engine works it out.
+- **Animations use CSS only.** No animation library, so the pages stay fast. They switch off for people who ask their device for less motion.
+
 ## Left out on purpose
 
 Login, a database, timetable editing and automatic sending. The day is saved in the browser. The coordinator always accepts a fix and sends the notice.

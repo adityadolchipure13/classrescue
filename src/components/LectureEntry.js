@@ -26,7 +26,10 @@ export default function LectureEntry({ now, planned, period, isAffected }) {
 
   const isChanged = hasMoved || now.teacher !== planned.teacher || now.room !== planned.room;
   return (
-    <div className={`entry ${isChanged ? "entry-changed" : ""} ${isAffected ? "entry-affected" : ""}`}>
+    <div
+      className={`entry ${isChanged ? "entry-changed" : ""} ${isAffected ? "entry-affected" : ""}`}
+      data-subject={now.subject}
+    >
       <strong>{now.subject}</strong>
       <span><Correction before={planned.teacher} after={now.teacher} /></span>
       <span><Correction before={nameOf(planned.room)} after={nameOf(now.room)} /></span>

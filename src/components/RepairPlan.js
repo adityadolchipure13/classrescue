@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { describeChange, describePlace } from "../lib/describe.js";
+import Icon from "./Icon.js";
 import RepairStep from "./RepairStep.js";
 
 export default function RepairPlan({ stage, onChoose, onAccept, onCancel }) {
@@ -34,6 +35,7 @@ export default function RepairPlan({ stage, onChoose, onAccept, onCancel }) {
       ))}
 
       <p className={plan.problems.length ? "check check-failed" : "check"}>
+        {!plan.problems.length && <Icon name="check" />}
         {plan.problems.length
           ? `Clash found: ${plan.problems.join("; ")}. This plan cannot be used.`
           : "Clash check passed: no teacher, class or room is booked twice."}

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Icon from "./Icon.js";
+import NoticeText from "./NoticeText.js";
 
 export default function Notice({ to, text, language }) {
   const [copied, setCopied] = useState(false);
@@ -12,13 +14,10 @@ export default function Notice({ to, text, language }) {
   return (
     <article className="notice">
       <h3>For {to}</h3>
-      {/* WhatsApp shows *text* in bold, so show it the same way here. */}
-      <p lang={language}>
-        {text.split("*").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
-      </p>
+      <NoticeText text={text} language={language} />
       <div className="actions">
-        <a className="button button-light" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">
-          Send on WhatsApp
+        <a className="button button-whatsapp" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">
+          <Icon name="send" /> Send on WhatsApp
         </a>
         <button className="link" onClick={copy}>{copied ? "Copied" : "Copy text"}</button>
       </div>

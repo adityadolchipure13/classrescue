@@ -1,0 +1,54 @@
+.free-page { display: grid; gap: 1.5rem; padding: 1.75rem 0 3rem; justify-items: start; }
+.free-page > :not(.period-picker) { width: 100%; }
+.period-picker button { min-height: 3rem; padding: 0 1.75rem; font-size: 1.1875rem; font-weight: 700; }
+.free-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.free-group { display: grid; align-content: start; gap: 0.875rem; }
+.free-group h2 { display: flex; align-items: center; gap: 0.75rem; font-size: 1.5rem; }
+.free-group ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+.free-group li {
+  padding: 0.625rem 1.25rem;
+  border-radius: 12px;
+  background: var(--t);
+  color: var(--c);
+  font-size: 1.25rem;
+  font-weight: 700;
+  animation: arrive 260ms var(--ease-out);
+}
+.free-group p { color: var(--ink-soft); }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; padding: 1.75rem 0 3rem; }
+.print-button { margin: 0.75rem 0.375rem 0.25rem; }
+.no-notices { display: grid; gap: 0.75rem; justify-items: start; padding: 1.75rem; border-radius: var(--radius); background: #dcf5e4; }
+
+.order { grid-template-columns: 1fr 1.3fr; }
+.order > div { display: grid; align-content: start; gap: 0.75rem; }
+.order ol { display: grid; gap: 0.625rem; padding: 0; list-style: none; }
+/* Longer bars matter more. */
+.order li { padding: 0.875rem 1.25rem; border-radius: 12px; background: var(--navy); color: #fff; }
+.order li:nth-child(2) { width: 94%; background: #33458c; }
+.order li:nth-child(3) { width: 88%; background: #c3cdf0; color: var(--ink); }
+.order li:nth-child(4) { width: 82%; background: #d6ddf5; color: var(--ink); }
+.order li:nth-child(5) { width: 76%; background: #e4e8f7; color: var(--ink); }
+
+.band .questions { grid-template-columns: 1fr 1.8fr; }
+.questions details { border-bottom: 1px solid var(--line); }
+.questions summary { padding: 0.875rem 0; color: var(--navy); font-family: var(--font-title), sans-serif; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.questions details p { max-width: 62ch; padding-bottom: 1rem; }
+
+.closing { background: var(--maroon); color: #fff; }
+.closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+@media (max-width: 60rem) {
+  .free-groups, .board, .order, .band .questions { grid-template-columns: minmax(0, 1fr); }
+  .order li { width: 100% !important; }
+}
+
+/* A clean A4 sheet for the department notice board. */
+@media print {
+  .bar, .footer, .page-title .icon, .print-button, .notice .actions, .languages { display: none !important; }
+  .board { grid-template-columns: 1fr; padding: 0.5rem 0; }
+  .page-title, .page-title.marigold { background: none; color: #000; }
+  .page-title .wrap { padding: 0.5rem 0; }
+  .sheet, .notice { break-inside: avoid; box-shadow: none; }
+  * { animation: none !important; print-color-adjust: exact; }
+}
